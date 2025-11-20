@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marcelo Ferreira Music – Smartlink</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ouça as músicas de Marcelo Ferreira nas principais plataformas digitais." />
+  <style>
+    :root {
+      --bg: #050810;
+      --card-bg: #101522;
+      --accent: #00ffb3;
+      --accent-soft: rgba(0, 255, 179, 0.13);
+      --text: #f5f7ff;
+      --muted: #a0a4b8;
+      --border: #242a3d;
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.45);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1c2540 0, #050810 55%);
+      color: var(--text);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1080px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .artist-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, #00ffb3, #3f8cff);
+      padding: 3px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    .artist-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: url("https://i.scdn.co/image/ab6761610000e5eb000000000000000000000000") center/cover no-repeat;
+      /* Troque a URL de cima pela sua própria foto de artista, se quiser */
+      filter: saturate(1.1);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 10px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,255,179,0.25);
+      background: rgba(5, 12, 28, 0.85);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .track-card {
+      background: radial-gradient(circle at top left, var(--accent-soft), rgba(8,10,20,0.98));
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(18px);
+    }
+
+    .track-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .track-art {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00ffb3, #3f8cff);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .track-dot {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .track-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .track-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .platform-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(7,12,26,0.9);
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease-out;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(0,255,179,0.6);
+      box-shadow: 0 0 0 1px rgba(0,255,179,0.2);
+    }
+
+    .btn-spotify {
+      border-color: rgba(30, 215, 96, 0.5);
+    }
+
+    .btn-yt {
+      border-color: rgba(255, 0, 0, 0.45);
+    }
+
+    .btn-ghost {
+      border-style: dashed;
+      opacity: 0.9;
+    }
+
+    .btn-pill-icon {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    iframe {
+      border-radius: 12px;
+      border: none;
+      width: 100%;
+      min-height: 80px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 10px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="artist-avatar">
+        <div class="artist-avatar-inner"></div>
+      </div>
+      <h1>Marcelo Ferreira Music</h1>
+      <p class="subtitle">
+        Ouça minhas músicas nas principais plataformas digitais. Escolha uma faixa, dê o play no Spotify
+        e, se Deus falar com você, compartilhe com alguém que precisa dessa mensagem.
+      </p>
+      <div class="badge-row">
+        <span class="badge"><span class="badge-dot"></span> Louvor • Palavra • Esperança</span>
+        <span class="badge">Spotify • Deezer • Apple Music • YouTube • Amazon</span>
+      </div>
+    </header>
+
+    <section class="tracks-grid">
+
+      <!-- 1. Força do Amor -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">Força do Amor</div>
+            <div class="track-meta">Marcelo Ferreira, Ministério Graça</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/0dgNI79kgOwNBbfRovNoau"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/0dgNI79kgOwNBbfRovNoau" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+Força+do+Amor" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+Força+do+Amor" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+Força+do+Amor" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+Força+do+Amor" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 2. Um Novo Nome -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">Um Novo Nome</div>
+            <div class="track-meta">Marcelo Ferreira, Anderson Alves</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/6KGM6dhOSueLGwXNrcFRit"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/6KGM6dhOSueLGwXNrcFRit" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+Um+Novo+Nome" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+Um+Novo+Nome" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+Um+Novo+Nome" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+Um+Novo+Nome" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 3. Dois Ladrões Duas Escolhas -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">Dois Ladrões, Duas Escolhas</div>
+            <div class="track-meta">Marcelo Ferreira, Banda O3</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/3R6DiHGz1nQ1CTF4bWTCka"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/3R6DiHGz1nQ1CTF4bWTCka" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+Dois+Ladrões+Duas+Escolhas" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+Dois+Ladrões+Duas+Escolhas" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+Dois+Ladrões+Duas+Escolhas" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+Dois+Ladrões+Duas+Escolhas" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. God is Love - Take 1 -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">God is Love - Take 1</div>
+            <div class="track-meta">Marcelo Ferreira, Banda O3</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/3skr64H3yQEDKbLNBxlkka"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/3skr64H3yQEDKbLNBxlkka" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+God+is+Love+Take+1" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+God+is+Love+Take+1" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+God+is+Love+Take+1" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+God+is+Love+Take+1" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 5. O Batismo de Jesse Taylor -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">O Batismo de Jesse Taylor</div>
+            <div class="track-meta">Marcelo Ferreira, Quarteto Vida Nova</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/1cOdbDBujPOr31zTaQp4wI"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/1cOdbDBujPOr31zTaQp4wI" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+O+Batismo+de+Jesse+Taylor" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+O+Batismo+de+Jesse+Taylor" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+O+Batismo+de+Jesse+Taylor" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+O+Batismo+de+Jesse+Taylor" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 6. The Harp of David (álbum / single) -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">The Harp of David</div>
+            <div class="track-meta">Marcelo Ferreira</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/album/1PTfOoW8HQeLTF25flKNCO"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/album/1PTfOoW8HQeLTF25flKNCO" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+The+Harp+of+David" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+The+Harp+of+David" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+The+Harp+of+David" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+The+Harp+of+David" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 7. Come With Me -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">Come With Me</div>
+            <div class="track-meta">Marcelo Ferreira, Alexandre Monteiro</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/2hOAFOAtOWU21oDykOr0K9"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/2hOAFOAtOWU21oDykOr0K9" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+Come+With+Me" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+Come+With+Me" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+Come+With+Me" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+Come+With+Me" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 8. The First Commandment of God -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">The First Commandment of God</div>
+            <div class="track-meta">Marcelo Ferreira, Banda O3</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/0OJnzkz6UM5nb12oPBkYrR"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/0OJnzkz6UM5nb12oPBkYrR" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+The+First+Commandment+of+God" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+The+First+Commandment+of+God" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+The+First+Commandment+of+God" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+The+First+Commandment+of+God" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 9. É de Graça -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">É de Graça</div>
+            <div class="track-meta">Marcelo Ferreira, Quarteto Vida Nova</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/0lNZQO0m012tZIn9kWQHS4"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/0lNZQO0m012tZIn9kWQHS4" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+É+de+Graça" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+É+de+Graça" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+É+de+Graça" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+É+de+Graça" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+      <!-- 10. Nas Mãos de Jesus -->
+      <article class="track-card">
+        <div class="track-header">
+          <div class="track-art">
+            <div class="track-dot"></div>
+          </div>
+          <div>
+            <div class="track-title">Nas Mãos de Jesus</div>
+            <div class="track-meta">Marcelo Ferreira, Anderson Barros</div>
+          </div>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/track/5XpeWAE2qvKaTuvtg8rz4Z"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+        </iframe>
+
+        <div class="platform-row">
+          <a class="btn btn-spotify" href="https://open.spotify.com/track/5XpeWAE2qvKaTuvtg8rz4Z" target="_blank" rel="noopener noreferrer">
+            <span class="btn-pill-icon"></span> Abrir no Spotify
+          </a>
+          <a class="btn btn-yt" href="https://www.youtube.com/results?search_query=Marcelo+Ferreira+Nas+Mãos+de+Jesus" target="_blank" rel="noopener noreferrer">
+            YouTube
+          </a>
+          <a class="btn btn-ghost" href="https://www.deezer.com/search/Marcelo+Ferreira+Nas+Mãos+de+Jesus" target="_blank" rel="noopener noreferrer">
+            Deezer
+          </a>
+          <a class="btn btn-ghost" href="https://music.apple.com/search?term=Marcelo+Ferreira+Nas+Mãos+de+Jesus" target="_blank" rel="noopener noreferrer">
+            Apple Music
+          </a>
+          <a class="btn btn-ghost" href="https://music.amazon.com/search/Marcelo+Ferreira+Nas+Mãos+de+Jesus" target="_blank" rel="noopener noreferrer">
+            Amazon Music
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <footer>
+      <p>
+        © <span id="year"></span> Marcelo Ferreira Music •
+        <a href="https://open.spotify.com/artist/6pgRUyQr1TObLlYRcCeIp3" target="_blank" rel="noopener noreferrer">
+          Siga no Spotify
+        </a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
